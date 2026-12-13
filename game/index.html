@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen Atlas — The Cartographer's Maze</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/hud.css">
+  <link rel="stylesheet" href="styles/panels.css">
+  <link rel="stylesheet" href="styles/controls.css">
+  <link rel="stylesheet" href="styles/themes.css">
+</head>
+<body>
+  <main id="app" class="app theme-verdant">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <h1>Lumen Atlas</h1>
+          <p>The Cartographer's Maze</p>
+        </div>
+      </div>
+      <div class="top-actions" aria-label="Game menus">
+        <button id="btn-atlas" type="button">Atlas</button>
+        <button id="btn-shop" type="button">Upgrades</button>
+        <button id="btn-honours" type="button">Honours</button>
+        <button id="btn-stats" type="button">Ledger</button>
+        <button id="btn-help" type="button">Help</button>
+        <button id="btn-sound" type="button" aria-pressed="false">Sound: Off</button>
+      </div>
+    </header>
+
+    <section class="stage-wrap">
+      <div class="board-card">
+        <div class="objective-bar">
+          <div>
+            <span id="world-label" class="eyebrow">Verdant Archive</span>
+            <strong id="level-title">Level 1 · First Ink</strong>
+          </div>
+          <p id="objective-text">Find the brass key, gather every star shard, then reach the glowing exit.</p>
+          <div class="seed-box">Seed <code id="seed-label">—</code></div>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="game-canvas" width="960" height="640" aria-label="Playable maze"></canvas>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <div id="panel-root"></div>
+        </div>
+        <div class="board-footer">
+          <span><kbd>WASD</kbd>/<kbd>←↑→↓</kbd> move</span>
+          <span>Click an explored tile to chart a route</span>
+          <span><kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>P</kbd> pause</span>
+        </div>
+      </div>
+
+      <aside class="side-panel" aria-label="Run status">
+        <section class="status-card run-card">
+          <div class="card-title"><span>Expedition</span><strong id="run-state">Ready</strong></div>
+          <div class="stat-grid">
+            <div><span>Time</span><strong id="stat-time">00:00.0</strong></div>
+            <div><span>Steps</span><strong id="stat-steps">0</strong></div>
+            <div><span>Par</span><strong id="stat-par">—</strong></div>
+            <div><span>Score</span><strong id="stat-score">0</strong></div>
+          </div>
+          <div class="meters">
+            <div><span>Hearts</span><strong id="stat-hearts">♥♥♥</strong></div>
+            <div><span>Key</span><strong id="stat-key">Not found</strong></div>
+            <div><span>Shards</span><strong id="stat-shards">0 / 0</strong></div>
+            <div><span>Purse</span><strong id="stat-purse">0 lumen</strong></div>
+          </div>
+          <div class="progress-label"><span>Map inked</span><strong id="map-percent">0%</strong></div>
+          <div class="progress-track"><div id="map-progress"></div></div>
+        </section>
+
+        <section class="status-card map-card">
+          <div class="card-title"><span>Living map</span><strong id="map-note">fills as you explore</strong></div>
+          <canvas id="minimap" width="300" height="190" aria-label="Explored maze map"></canvas>
+          <div class="legend">
+            <span><i class="dot player-dot"></i>You</span>
+            <span><i class="dot exit-dot"></i>Exit</span>
+            <span><i class="dot key-dot"></i>Key</span>
+            <span><i class="dot danger-dot"></i>Sentry</span>
+          </div>
+        </section>
+
+        <section class="status-card tools-card">
+          <div class="card-title"><span>Cartographer's tools</span><strong id="tool-note">choose wisely</strong></div>
+          <div class="tool-grid">
+            <button id="btn-hint" type="button">Compass hint <small id="hint-cost">free</small></button>
+            <button id="btn-echo" type="button">Echo route</button>
+            <button id="btn-mark" type="button">Chalk mark</button>
+            <button id="btn-restart" type="button">Restart run</button>
+          </div>
+          <p id="tool-text">A hint traces the next turns. The echo replays the solver's clean route.</p>
+        </section>
+
+        <section class="status-card quest-card">
+          <div class="card-title"><span>Quest ledger</span><strong id="quest-count">0 / 3</strong></div>
+          <ul id="quest-list"></ul>
+        </section>
+      </aside>
+    </section>
+
+    <nav class="touch-pad" aria-label="Touch movement">
+      <button type="button" data-dir="north" aria-label="Move north">▲</button>
+      <button type="button" data-dir="west" aria-label="Move west">◀</button>
+      <button type="button" data-dir="south" aria-label="Move south">▼</button>
+      <button type="button" data-dir="east" aria-label="Move east">▶</button>
+    </nav>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

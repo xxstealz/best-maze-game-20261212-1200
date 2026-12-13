@@ -1,0 +1,7 @@
+.app.theme-ember .eyebrow, .app.theme-ember .card-title strong { color: #ffb199; }
+.app.theme-ember .brand-mark { background: conic-gradient(from 20deg, #ffd166, #ef476f, #7c2d12, #ffd166); }
+.app.theme-moon .eyebrow, .app.theme-moon .card-title strong { color: #b8c7ff; }
+.app.theme-moon .brand-mark { background: conic-gradient(from 20deg, #e0e7ff, #818cf8, #22d3ee, #e0e7ff); }
+.world-verdant { border-top: 5px solid #34d399; }
+.world-ember { border-top: 5px solid #fb7185; }
+.world-moon { border-top: 5px solid #818cf8; }
